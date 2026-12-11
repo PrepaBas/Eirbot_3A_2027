@@ -13,6 +13,8 @@ services:
 
     working_dir: /ros2_ws
 
+    devices:
+      - /dev/dri:/dev/dri
     volumes:
       - "$PWD/src:/ros2_ws/src"
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
