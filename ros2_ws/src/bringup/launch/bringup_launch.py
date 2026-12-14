@@ -34,7 +34,14 @@ def generate_launch_description():
             arguments=['-d' + os.path.join(get_package_share_directory('robot_visualization'), 'rviz', 'config.rviz')]
         )
 
+    cmd_vel_tf_link = Node(
+            package='bringup',
+            executable='cmd_vel_tf_link',
+            name='cmd_vel_tf_link',
+        )
+
     return LaunchDescription([
-      launch_robot_visualization,
+        launch_robot_visualization,
         rviz_node,
+        cmd_vel_tf_link,
     ])

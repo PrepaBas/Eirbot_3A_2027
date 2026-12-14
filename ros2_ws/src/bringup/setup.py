@@ -27,6 +27,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'cmd_vel_tf_link = bringup.cmd_vel_tf_link:main',
         ],
     },
 )
