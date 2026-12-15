@@ -67,8 +67,8 @@ class CmdVelTfLink(Node):
         self.tf_broadcaster.sendTransform(transform)
 
     def cmd_vel_callback(self, msg):
-        self.vx += msg.linear.x
-        self.omega += msg.angular.z
+        self.vx = msg.linear.x
+        self.omega = msg.angular.z
 
 def main(args=None):
     rclpy.init(args=args)
