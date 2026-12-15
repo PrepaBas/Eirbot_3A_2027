@@ -15,8 +15,14 @@ class CmdVelTfLink(Node):
         self.x = 0.0
         self.y = 0.0
         self.theta = 0.0
+        # linear velocity
+        self.vx = 0.0
+        # angular velocity
+        self.omega = 0.0
 
-        self.previous_time = self.get_clock().now()
+        # increase or decrease if you want to change the physics computing timestep
+        self.timer_period = 0.05  # seconds
+        self.timer = self.create_timer(self.timer_period, self.timer_callback)
 
         self.subscriber_ = self.create_subscription(
             Twist,
@@ -26,18 +32,11 @@ class CmdVelTfLink(Node):
 
         self.tf_broadcaster = TransformBroadcaster(self)
 
-    def cmd_vel_callback(self, msg):
+    def timer_callback(self):
+        dt = self.timer_period
 
-        current_time = self.get_clock().now()
-
-        dt = (current_time - self.previous_time).nanoseconds * 1e-9
-        if dt <= 0.0:
-            return
-
-        self.previous_time = current_time
-
-        linear_vel = msg.linear.x
-        angular_vel = msg.angular.z
+        linear_vel = self.vx
+        angular_vel = self.omega
 
         if abs(angular_vel) < 1e-6:
             # euler integration
@@ -53,7 +52,7 @@ class CmdVelTfLink(Node):
 
         transform = TransformStamped()
 
-        transform.header.stamp = self.previous_time.to_msg()
+        transform.header.stamp = self.get_clock().now().to_msg()
         transform.header.frame_id = 'odom'
         transform.child_frame_id = 'base_link'
         transform.transform.translation.x = self.x
@@ -67,6 +66,9 @@ class CmdVelTfLink(Node):
 
         self.tf_broadcaster.sendTransform(transform)
 
+    def cmd_vel_callback(self, msg):
+        self.vx += msg.linear.x
+        self.omega += msg.angular.z
 
 def main(args=None):
     rclpy.init(args=args)
