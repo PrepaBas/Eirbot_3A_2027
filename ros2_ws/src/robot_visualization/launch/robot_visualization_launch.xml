@@ -8,6 +8,11 @@
   />
   <node
     pkg="tf2_ros" exec="static_transform_publisher"
+    args="--x 0 --y -1 --z 0 --yaw 0 --pitch 0 --roll 0 --frame-id map --child-frame-id odom"
+  />
+
+ <node
+    pkg="tf2_ros" exec="static_transform_publisher"
     args="--x 0 --y -1 --z 0 --yaw 0 --pitch 0 --roll 0 --frame-id map --child-frame-id table_link"
   />
 
