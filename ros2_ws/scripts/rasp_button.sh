@@ -28,8 +28,8 @@ HOLD_RESET=1.0      # secondes d'appui pour déclencher le reset
 HOLD_UPDATE=3.0     # secondes d'appui pour déclencher l'update
 
 # ---------- Arguments ----------
-REPO_URL=""
-REPO_DIR=""
+REPO_URL="git@github.com:PrepaBas/Eirbot_3A_2027.git"
+REPO_DIR="/home/natch/"
 START_NOW=0
 while [ $# -gt 0 ]; do
   case "$1" in
