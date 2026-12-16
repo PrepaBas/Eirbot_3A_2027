@@ -112,6 +112,7 @@ fi
 
 # ---------- Script d'action (reset / update) ----------
 echo "==> Installation de /usr/local/bin/robot-run"
+REPO_DIR = ~/Eirbot_2027/ros2_ws
 cat > /usr/local/bin/robot-run <<'EOF'
 #!/usr/bin/env bash
 # Usage : robot-run reset|update   (à lancer avec l'utilisateur du robot, sans sudo)
