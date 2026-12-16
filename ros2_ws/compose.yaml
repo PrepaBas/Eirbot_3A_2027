@@ -1,12 +1,12 @@
 services:
-  dev:
-    image: ros2_jazzy_dev:latest
+  viz:
+    image: ros2_jazzy_viz:latest
     build:
       context: .
       dockerfile: Dockerfile.dev
 
 
-    container_name: ros2_container
+    container_name: ros2_container_viz
 
     network_mode: host
     ipc: host
@@ -31,7 +31,7 @@ services:
       bash -c "source /opt/ros/jazzy/setup.bash &&
                (colcon build || echo 'BUILD FAILED') &&
                source install/setup.bash &&
-               ros2 launch bringup dev_bringup_launch.py &&
+               ros2 launch bringup viz_bringup_launch.py &&
                exec sleep infinity"
 
     stdin_open: true
@@ -54,8 +54,6 @@ services:
       - /dev/dri:/dev/dri
     volumes:
       - "$PWD/src:/ros2_ws/src"
-      - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - ./rosbot_pro.rviz:/root/.rviz2/default.rviz
 
     environment:
       - ROS_DOMAIN_ID=12

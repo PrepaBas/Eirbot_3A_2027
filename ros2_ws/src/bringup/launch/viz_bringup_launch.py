@@ -16,16 +16,6 @@ from launch_ros.actions import PushRosNamespace
 
 
 def generate_launch_description():
-    # include another launch file
-    launch_robot_visualization = IncludeLaunchDescription(
-        AnyLaunchDescriptionSource(
-            os.path.join(
-                get_package_share_directory('robot_visualization'),
-                'launch/robot_visualization_launch.xml',
-            )
-        )
-    )
-
     # start a turtlesim_node in the turtlesim1 namespace
     rviz_node = Node(
             package='rviz2',
@@ -33,15 +23,6 @@ def generate_launch_description():
             name='robot_viz',
             arguments=['-d' + os.path.join(get_package_share_directory('robot_visualization'), 'rviz', 'config.rviz')]
         )
-
-    cmd_vel_tf_link = Node(
-            package='bringup',
-            executable='cmd_vel_tf_link',
-            name='cmd_vel_tf_link',
-        )
-
     return LaunchDescription([
-        launch_robot_visualization,
         rviz_node,
-        cmd_vel_tf_link,
     ])
