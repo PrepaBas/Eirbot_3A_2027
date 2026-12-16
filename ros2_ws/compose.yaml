@@ -1,9 +1,9 @@
 services:
-  ros2:
+  dev:
     image: ros2_jazzy_dev:latest
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
 
 
     container_name: ros2_container
@@ -31,8 +31,46 @@ services:
       bash -c "source /opt/ros/jazzy/setup.bash &&
                (colcon build || echo 'BUILD FAILED') &&
                source install/setup.bash &&
-               ros2 launch bringup bringup_launch.py &&
+               ros2 launch bringup dev_bringup_launch.py &&
                exec sleep infinity"
 
     stdin_open: true
     tty: true
+
+  robot:
+    image: ros2_jazzy_robot:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.robot
+
+    container_name: ros2_container_robot
+
+    network_mode: host
+    ipc: host
+
+    working_dir: /ros2_ws
+
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - "$PWD/src:/ros2_ws/src"
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./rosbot_pro.rviz:/root/.rviz2/default.rviz
+
+    environment:
+      - ROS_DOMAIN_ID=12
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - DISPLAY
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+
+    command: >
+      bash -c "source /opt/ros/jazzy/setup.bash &&
+               (colcon build || echo 'BUILD FAILED') &&
+               source install/setup.bash &&
+               ros2 launch bringup robot_bringup_launch.py &&
+               exec sleep infinity"
+
+    stdin_open: true
+    tty: true
+
