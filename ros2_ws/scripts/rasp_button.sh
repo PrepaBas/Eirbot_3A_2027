@@ -29,8 +29,8 @@ HOLD_UPDATE=3.0     # secondes d'appui pour déclencher l'update
 
 # ---------- Arguments ----------
 REPO_URL="git@github.com:PrepaBas/Eirbot_3A_2027.git"
-REPO_DIR="/home/natch/"
-START_NOW=0
+REPO_DIR= "/home/natch/Eirbot_2027/ros2_ws/"
+START_NOW=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --repo)  REPO_URL="${2:?--repo demande une URL}"; shift 2 ;;
@@ -112,7 +112,6 @@ fi
 
 # ---------- Script d'action (reset / update) ----------
 echo "==> Installation de /usr/local/bin/robot-run"
-REPO_DIR = ~/Eirbot_2027/ros2_ws
 cat > /usr/local/bin/robot-run <<'EOF'
 #!/usr/bin/env bash
 # Usage : robot-run reset|update   (à lancer avec l'utilisateur du robot, sans sudo)
@@ -162,7 +161,11 @@ import threading
 import time
 from signal import pause
 
-from gpiozero import LED, Button
+# lgpio crée des fichiers temporaires (.lgd-nfy*) dans le dossier courant :
+# il doit être accessible en écriture, d'où ce chdir avant l'import de gpiozero.
+os.chdir(os.environ.get("RUNTIME_DIRECTORY", "/tmp"))
+
+from gpiozero import LED, Button  # noqa: E402
 
 RUN = "/usr/local/bin/robot-run"
 
@@ -231,6 +234,8 @@ User=$ROBOT_USER
 SupplementaryGroups=gpio docker
 EnvironmentFile=$ENV_FILE
 Environment=GPIOZERO_PIN_FACTORY=lgpio
+RuntimeDirectory=robot-buttons
+WorkingDirectory=/run/robot-buttons
 ExecStart=/usr/bin/python3 -u /usr/local/bin/robot-buttons.py
 Restart=always
 RestartSec=2
